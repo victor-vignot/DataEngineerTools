@@ -8,6 +8,7 @@ services:
     depends_on:
       - selenium
       - mongo
+      - redis
 
   # Navigateur Chrome piloté par Selenium (Part5).
   # Le notebook s'y connecte sur http://selenium:4444
@@ -43,6 +44,14 @@ services:
       - ME_CONFIG_BASICAUTH=false
     depends_on:
       - mongo
+
+  # Base clé-valeur Redis (4Redis).
+  # Depuis le notebook : redis.StrictRedis(host="redis")
+  # En ligne de commande : docker compose exec redis redis-cli
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
 
 volumes:
   mongo-data:
