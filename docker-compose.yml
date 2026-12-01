@@ -7,6 +7,7 @@ services:
       - .:/app
     depends_on:
       - selenium
+      - mongo
 
   # Navigateur Chrome piloté par Selenium (Part5).
   # Le notebook s'y connecte sur http://selenium:4444
@@ -21,3 +22,27 @@ services:
       - SE_VNC_NO_PASSWORD=1
       - SE_NODE_MAX_SESSIONS=2
       - SE_NODE_OVERRIDE_MAX_SESSIONS=true
+
+  # Base de données MongoDB (3Mongo).
+  # Depuis le notebook : MongoClient("mongodb://mongo:27017")
+  # Depuis le Mac (Compass, mongosh...) : mongodb://localhost:27017
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db   # les données survivent à un redémarrage
+
+  # Interface web pour explorer la base : http://localhost:8081
+  mongo-express:
+    image: mongo-express:latest
+    ports:
+      - "8081:8081"
+    environment:
+      - ME_CONFIG_MONGODB_URL=mongodb://mongo:27017
+      - ME_CONFIG_BASICAUTH=false
+    depends_on:
+      - mongo
+
+volumes:
+  mongo-data:
